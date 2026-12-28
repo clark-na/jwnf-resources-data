@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "sections": {
+    "alerts": {
+      "last_verified_at": "2026-12-24T07:43:00-08:00",
+      "last_attempt_at": "2026-12-27T10:37:17+00:00",
+      "status": "incomplete",
+      "items": [
+        {
+          "title": "Fireworks and Explosives are always Prohibited",
+          "summary": "Fireworks and explosives (including explosive targets) are always prohibited on national forest lands. The prohibition of fireworks and exploding targets on national forest system lands is part of a set of permanent fire safety regulations in the Code of Federal Regulations (CFR), listed below.…",
+          "type": "fire-restriction",
+          "start_date": "April 1, 2026",
+          "order_number": "",
+          "scope": "region",
+          "url": "https://www.fs.usda.gov/r05/alerts/fireworks-and-explosives-are-always-prohibited",
+          "end_date": "N/A"
+        },
+        {
+          "title": "Mountaintop Ranger District Winter Roads Closures",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/mountaintop-ranger-district-winter-roads-closures",
+          "summary": "Winter road closures",
+          "start_date": "December 10, 2026",
+          "end_date": "April 30, 2027",
+          "scope": "forest",
+          "type": "information",
+          "order_number": "#05-12-52-26-02"
+        },
+        {
+          "title": "Gray's Peak Area Closure",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/grays-peak-area-closure-0",
+          "summary": "Grays Peak",
+          "start_date": "December 10, 2026",
+          "end_date": "July 31, 2027",
+          "scope": "forest",
+          "type": "caution",
+          "order_number": "#05-12-52-26-05"
+        },
+        {
+          "title": "Falls Recreation Area Temporary Closure",
+          "summary": "The Big Falls Trail, Falls Picnic Area, and associated parking lots will be temporarily closed to the public due hazardous tree removal between December 8 - 11. Please follow all posted signs and closure notices for your safety.",
+          "type": "information",
+          "start_date": "December 8, 2026",
+          "order_number": "",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/falls-recreation-area-temporary-closure",
+          "end_date": "December 12, 2026"
+        },
+        {
+          "title": "San Jacinto Ranger District temporary road closures due to inclement weather",
+          "summary": "Following assessments conducted by staff on the San Jacinto Ranger District after the storm on December 1st, the following roads are now closed: 4S01 (Black Mountain Road), 5S11 (South Ridge Road), 7S02 (Santa Rosa Mountain Road).",
+          "type": "critical",
+          "start_date": "December 1, 2026",
+          "order_number": "",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/san-jacinto-ranger-district-temporary-road-closures-due-inclement-weather",
+          "end_date": "N/A"
+        },
+        {
+          "title": "Temporary Phone Outage",
+          "summary": "Due to intermittent power issues the forest telephone system may be affected. This includes all offices and Visitor Centers. Please call (909) 382-2997 for Fuelwood Collection and other Project Activity Levels.",
+          "type": "information",
+          "start_date": "October 29, 2026",
+          "order_number": "",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/temporary-phone-outage",
+          "end_date": "N/A"
+        },
+        {
+          "title": "Roads Closures MT & FC Ranger Districts",
+          "summary": "To provide for public safety and protect natural resources.",
+          "type": "information",
+          "start_date": "July 29, 2026",
+          "order_number": "#05-12-00-26-06",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/roads-closures-mt-fc-ranger-districts",
+          "end_date": "July 29, 2027"
+        },
+        {
+          "title": "Safety Alert - Falling Rocks at Bonita Falls",
+          "summary": "We want to remind visitors to Bonita Falls to use extra caution in the area. Rockfalls can happen without warning. If you plan to visit Bonita Falls, please stay alert, avoid standing directly beneath cliff faces, and keep a safe distance from unstable slopes.",
+          "type": "caution",
+          "start_date": "July 24, 2026",
+          "order_number": "",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/safety-alert-falling-rocks-bonita-falls",
+          "end_date": "December 31, 2026"
+        },
+        {
+          "title": "Cucamonga Canyon Area Closure",
+          "summary": "To provide for public safety",
+          "type": "information",
+          "start_date": "July 13, 2026",
+          "order_number": "#05-12-53-26-06",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/cucamonga-canyon-area-closure",
+          "end_date": "July 13, 2028"
+        },
+        {
+          "title": "Upper Big Falls Area Closure",
+          "summary": "To provide for public safety",
+          "type": "caution",
+          "start_date": "July 13, 2026",
+          "order_number": "#05-12-53-26-03",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/upper-big-falls-area-closure",
+          "end_date": "July 13, 2028"
+        },
+        {
+          "title": "Wilderness Occupancy & Use",
+          "summary": "To protect natural resources and provide for public safety, the following acts are prohibited within San Gorgonio, San Jacinto, or Cucamonga Wilderness areas.",
+          "type": "information",
+          "start_date": "May 20, 2026",
+          "order_number": "#05-12-00-26-04",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/wilderness-occupancy-use",
+          "end_date": "January 31, 2028"
+        },
+        {
+          "title": "Applewhite Picnic Area Closure",
+          "summary": "To provide for public safety.",
+          "type": "caution",
+          "start_date": "March 12, 2026",
+          "order_number": "#05-12-53-26-01",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/applewhite-picnic-area-closure",
+          "end_date": "March 12, 2027"
+        },
+        {
+          "title": "Occupancy & Use (Camping Stay Limits)",
+          "summary": "To protect natural resources, the following acts are prohibited within the boundaries of the San Bernardino National Forest: Camping for more than 14 days in any 30-day period, camping within 1/4 mile of Highways, developed recreation sites, trailheads, and private property, and more.",
+          "type": "information",
+          "start_date": "March 12, 2026",
+          "order_number": "#05-12-00-26-02",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/occupancy-use-camping-stay-limits",
+          "end_date": "August 31, 2028"
+        },
+        {
+          "title": "Deep Creek Area Closure (Aztec Falls)",
+          "summary": "Sites Affected: Deep Creek Deep Creek Hot Springs Devils Hole OHV Trail (2W01) Splinters Cabin Day-Use Area",
+          "type": "information",
+          "start_date": "July 2, 2025",
+          "order_number": "#05-12-52-25-02",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/deep-creek-area-closure-aztec-falls",
+          "end_date": "June 7, 2027"
+        },
+        {
+          "title": "Radford Fire Closure Area",
+          "summary": "To provide for public safety and protect natural resources, these roads and trails are closed.Forest System Road 2N06 (Radford Truck Trail), 2N10 (Mill Creek), 2N10D (Snow Summit), and 2N21 (Sugarlump). Forest Trail 1E12 (Skyline Trail), 1E29 (Pirates), and 1E30 (Fall Line).",
+          "type": "critical",
+          "start_date": "February 26, 2025",
+          "order_number": "#05-12-52-24-06",
+          "scope": "forest",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/radford-fire-closure-area",
+          "end_date": "December 31, 2026"
+        }
+      ]
+    },
+    "projects": {
+      "last_verified_at": "2026-12-24T07:43:00-08:00",
+      "last_attempt_at": "2026-12-27T10:02:45+00:00",
+      "status": "incomplete",
+      "items": [
+        {
+          "title": "Big Bear Mountain Resort Master Development Plan Projects",
+          "status": "Unknown",
+          "purpose": "Recreation management · Special use management",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/projects/283463"
+        },
+        {
+          "title": "Mountaintop Ranger District Administrative Site Hazardous Fuels Reduction",
+          "status": "Unknown",
+          "purpose": "Fuels management",
+          "url": "https://www.fs.usda.gov/r05/johnwayne/projects/334173"
+        }
+      ]
+    },
+    "comments": {
+      "last_verified_at": "2026-12-04T15:47:25+00:00",
+      "last_attempt_at": "2026-12-27T10:47:40+00:00",
+      "status": "incomplete",
+      "items": []
+    }
+  }
+}
