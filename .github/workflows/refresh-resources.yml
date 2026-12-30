@@ -1,0 +1,101 @@
+name: JWNF Resources Refresh
+on:
+  schedule:
+    - cron: '7 8 * * *'
+      timezone: America/Los_Angeles
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish validated feed on main (off = dry run)'
+        type: boolean
+        default: false
+  push:
+    branches: [main, resource-autonomy]
+    paths:
+      - refresh_resources.py
+      - test_refresh_resources.py
+      - .github/workflows/refresh-resources.yml
+
+concurrency:
+  group: jwnf-resources-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout public data repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest -v test_refresh_resources
+      - name: Install public-source parsing dependencies
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 -m pip install --user playwright==1.51.0
+          python3 -m playwright install chromium
+      - name: Fetch and validate public sources
+        id: collect
+        shell: bash
+        run: |
+          set +e
+          python3 refresh_resources.py --input resources.json --output candidate.json
+          result=$?
+          set -e
+          if [[ "$result" != 0 && "$result" != 2 ]]; then
+            echo "Fatal refresh error: no publication."
+            exit "$result"
+          fi
+          python3 -c 'import json; from refresh_resources import validate; validate(json.load(open("candidate.json")))'
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+      - name: Publish validated feed only on main
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+        env:
+          GH_PUSH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # No force, no automatic rebase. A concurrent writer causes a safe failure.
+          git fetch origin main
+          [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "Concurrent change; publication aborted."; exit 1; }
+          cp candidate.json resources.json
+          if git diff --quiet -- resources.json; then
+            echo 'Feed unchanged.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- resources.json
+          git commit -m "Refresh JWNF public resources ($(date -u +%Y-%m-%d))"
+          header="$(printf 'x-access-token:%s' "$GH_PUSH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$header"
+          git -c "http.extraHeader=AUTHORIZATION: basic $header" push origin HEAD:refs/heads/main
+          git fetch origin main
+          [[ "$(git rev-parse HEAD)" == "$(git rev-parse origin/main)" ]] || { echo "Remote head changed; inspect repository."; exit 1; }
+          git show origin/main:resources.json | cmp - candidate.json
+          echo 'Verified GitHub read-back: published candidate matches remote feed.'
+      - name: Report result
+        if: always() && steps.collect.outputs.result != ''
+        shell: bash
+        run: |
+          echo "Public comments are outside this scripted review; existing warning retained."
+          python3 - <<'PY2' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          data=json.load(open("candidate.json"))
+          print("## JWNF public resource feed")
+          for name, section in data["sections"].items():
+              print(f"- {name}: {section['status']} ({len(section['items'])} records); last verified {section['last_verified_at']}")
+          print("- Public comments not attempted; existing section preserved.")
+          PY2
+          if [[ "${{ steps.collect.outputs.result }}" == 2 ]]; then
+            echo "One or more listing sections could not be verified; previous data retained."
+            exit 1
+          fi
