@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   refresh:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout public data repository
@@ -40,14 +40,15 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y poppler-utils
           fi
-          python3 -m pip install --user playwright==1.51.0
-          python3 -m playwright install chromium
+          python3 -m venv "$RUNNER_TEMP/jwnf-venv"
+          "$RUNNER_TEMP/jwnf-venv/bin/python" -m pip install playwright==1.51.0
+          "$RUNNER_TEMP/jwnf-venv/bin/python" -m playwright install chromium
       - name: Fetch and validate public sources
         id: collect
         shell: bash
         run: |
           set +e
-          python3 refresh_resources.py --input resources.json --output candidate.json
+          "$RUNNER_TEMP/jwnf-venv/bin/python" refresh_resources.py --input resources.json --output candidate.json
           result=$?
           set -e
           if [[ "$result" != 0 && "$result" != 2 ]]; then
