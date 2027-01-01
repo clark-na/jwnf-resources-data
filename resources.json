@@ -2,8 +2,8 @@
   "schema_version": 1,
   "sections": {
     "alerts": {
-      "last_verified_at": "2026-12-31T16:44:37Z",
-      "last_attempt_at": "2026-12-31T16:44:37Z",
+      "last_verified_at": "2027-01-01T16:17:24Z",
+      "last_attempt_at": "2027-01-01T16:17:24Z",
       "status": "verified",
       "items": [
         {
@@ -67,16 +67,6 @@
           "end_date": "July 29, 2027"
         },
         {
-          "title": "Safety Alert - Falling Rocks at Bonita Falls",
-          "summary": "Rockfall hazard at Bonita Falls; avoid standing beneath cliff faces and keep away from unstable slopes.",
-          "type": "caution",
-          "start_date": "July 24, 2026",
-          "order_number": "",
-          "scope": "forest",
-          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/safety-alert-falling-rocks-bonita-falls",
-          "end_date": "December 31, 2026"
-        },
-        {
           "title": "Cucamonga Canyon Area Closure",
           "summary": "Entry into the mapped Cucamonga Canyon closure area is prohibited. The linked closure-order PDF is numbered 05-12-53-26-02; the webpage lists 05-12-53-26-06.",
           "type": "information",
@@ -135,22 +125,12 @@
           "scope": "forest",
           "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/deep-creek-area-closure-aztec-falls",
           "end_date": "June 7, 2027"
-        },
-        {
-          "title": "Radford Fire Closure Area",
-          "summary": "Radford Fire closure covers the mapped area, listed roads 2N06, 2N10, 2N10D and 2N21, and trails 1E12, 1E29 and 1E30. The signed order is effective February 27, 2025 (the webpage lists February 26) through December 31, 2026. Its exemptions include Forest Service volunteers with a valid OF-301a or OF-301b performing official duties. Consult the signed order and map.",
-          "type": "critical",
-          "start_date": "February 27, 2025",
-          "order_number": "#05-12-52-24-06",
-          "scope": "forest",
-          "url": "https://www.fs.usda.gov/r05/johnwayne/alerts/radford-fire-closure-area",
-          "end_date": "December 31, 2026"
         }
       ]
     },
     "projects": {
-      "last_verified_at": "2026-12-31T16:44:37Z",
-      "last_attempt_at": "2026-12-31T16:44:37Z",
+      "last_verified_at": "2027-01-01T16:17:24Z",
+      "last_attempt_at": "2027-01-01T16:17:24Z",
       "status": "verified",
       "items": [
         {
@@ -169,7 +149,7 @@
     },
     "comments": {
       "last_verified_at": "2026-12-04T15:47:25+00:00",
-      "last_attempt_at": "2026-12-31T16:44:37Z",
+      "last_attempt_at": "2027-01-01T16:17:24Z",
       "status": "incomplete",
       "items": []
     }
